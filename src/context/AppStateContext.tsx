@@ -19,7 +19,7 @@ interface AppStateContextValue {
 }
 
 const STORAGE_KEYS = {
-  branding: 'eco_proto_branding_v1',
+  branding: 'jamila_cycle_branding_v2',
   account: 'eco_proto_account_v1',
   returns: 'eco_proto_returns_v1',
   pendingStep1: 'eco_proto_step1_v1',
