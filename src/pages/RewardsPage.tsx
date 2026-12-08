@@ -96,7 +96,7 @@ export function RewardsPage() {
 
         <Link
           to="/return"
-          className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
+          className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-[#E9A23B] px-5 py-3 text-sm font-extrabold text-[#14261F] shadow-sm hover:brightness-95"
         >
           <span>ابدأ الإرجاع الآن</span>
           <ArrowLeft className="h-4 w-4" />

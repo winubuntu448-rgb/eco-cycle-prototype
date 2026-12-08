@@ -23,24 +23,24 @@ const ICON_MAP = {
 
 const COLOR_STYLES: Record<string, { badge: string; iconBg: string; borderHover: string }> = {
   emerald: {
-    badge: 'bg-emerald-100 text-emerald-800',
-    iconBg: 'bg-emerald-600 text-white',
-    borderHover: 'hover:border-emerald-300',
+    badge: 'bg-[#0F5C45]/10 text-[#0F5C45]',
+    iconBg: 'bg-[#0F5C45] text-white',
+    borderHover: 'hover:border-[#0F5C45]',
   },
   teal: {
-    badge: 'bg-teal-100 text-teal-800',
-    iconBg: 'bg-teal-600 text-white',
-    borderHover: 'hover:border-teal-300',
+    badge: 'bg-[#7AC143]/20 text-[#0F5C45]',
+    iconBg: 'bg-[#7AC143] text-[#14261F]',
+    borderHover: 'hover:border-[#7AC143]',
   },
   green: {
-    badge: 'bg-green-100 text-green-800',
-    iconBg: 'bg-green-600 text-white',
-    borderHover: 'hover:border-green-300',
+    badge: 'bg-[#0F5C45]/10 text-[#0F5C45]',
+    iconBg: 'bg-[#0F5C45] text-white',
+    borderHover: 'hover:border-[#0F5C45]',
   },
   amber: {
-    badge: 'bg-amber-100 text-amber-800',
-    iconBg: 'bg-amber-500 text-white',
-    borderHover: 'hover:border-amber-300',
+    badge: 'bg-[#E9A23B]/20 text-[#14261F]',
+    iconBg: 'bg-[#E9A23B] text-[#14261F]',
+    borderHover: 'hover:border-[#E9A23B]',
   },
 };
 
@@ -66,7 +66,7 @@ export function GuidelinesPage() {
 
         <Link
           to="/return"
-          className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
+          className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-[#E9A23B] px-5 py-3 text-sm font-extrabold text-[#14261F] shadow-sm hover:brightness-95"
         >
           <span>جرّب إرجاع المواد</span>
           <ArrowLeft className="h-4 w-4" />

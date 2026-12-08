@@ -54,37 +54,39 @@ export function LocationPicker({ value, onChange, errors }: LocationPickerProps)
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 sm:p-5">
+    <div className="space-y-4 rounded-2xl border border-[#0F5C45]/15 bg-[#F6F3EA]/60 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F5C45]/10 text-[#0F5C45]">
             <MapPin className="h-5 w-5" />
           </span>
           <div>
-            <h3 className="text-base font-bold text-slate-900">تحديد الموقع</h3>
-            <p className="text-xs text-slate-500">اختر التحديد التلقائي عبر GPS أو الإدخال اليدوي</p>
+            <h3 className="text-base font-bold text-[#14261F]">الموقع</h3>
+            <p className="text-xs text-[#14261F]/65">
+              تحديد آلي (GPS) أو كتابة العنوان يدوياً (الولاية، البلدية، الحي)
+            </p>
           </div>
         </div>
 
-        <div className="flex rounded-xl bg-white p-1 shadow-xs ring-1 ring-slate-200">
+        <div className="flex rounded-xl bg-white p-1 shadow-xs ring-1 ring-[#0F5C45]/15">
           <button
             type="button"
             onClick={() => onChange({ ...value, mode: 'gps' })}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               value.mode === 'gps'
-                ? 'bg-emerald-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-emerald-700'
+                ? 'bg-[#0F5C45] text-white shadow-xs'
+                : 'text-[#14261F]/70 hover:text-[#0F5C45]'
             }`}
           >
-            تلقائي (GPS)
+            تحديد آلي (GPS)
           </button>
           <button
             type="button"
             onClick={() => onChange({ ...value, mode: 'manual' })}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               value.mode === 'manual'
-                ? 'bg-emerald-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-emerald-700'
+                ? 'bg-[#0F5C45] text-white shadow-xs'
+                : 'text-[#14261F]/70 hover:text-[#0F5C45]'
             }`}
           >
             إدخال يدوي
@@ -93,21 +95,21 @@ export function LocationPicker({ value, onChange, errors }: LocationPickerProps)
       </div>
 
       {value.mode === 'gps' && (
-        <div className="rounded-xl border border-emerald-200 bg-white p-4">
+        <div className="rounded-xl border border-[#7AC143]/40 bg-white p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2.5 text-sm text-slate-700">
-              <Compass className="h-5 w-5 shrink-0 text-emerald-600" />
+            <div className="flex items-center gap-2.5 text-sm text-[#14261F]">
+              <Compass className="h-5 w-5 shrink-0 text-[#0F5C45]" />
               <span>
                 {value.latitude && value.longitude
                   ? `تم التقاط موقعك بنجاح: ${value.latitude}، ${value.longitude}`
-                  : 'اضغط على الزر لطلب إذن المتصفح وتحديد موقعك تلقائياً'}
+                  : 'اضغط على الزر لتحديد موقعك تلقائياً عبر المتصفح'}
               </span>
             </div>
             <button
               type="button"
               onClick={handleRequestGps}
               disabled={gpsLoading}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 disabled:opacity-60"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0F5C45] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#0c4b38] disabled:opacity-60"
             >
               {gpsLoading ? (
                 <>
@@ -117,21 +119,21 @@ export function LocationPicker({ value, onChange, errors }: LocationPickerProps)
               ) : (
                 <>
                   <Navigation className="h-4 w-4" />
-                  تحديد موقعي الآن
+                  تحديد موقعي تلقائياً
                 </>
               )}
             </button>
           </div>
 
           {value.latitude && value.longitude && (
-            <div className="mt-3 flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+            <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#7AC143]/15 px-3 py-2 text-xs font-semibold text-[#0F5C45]">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0F5C45]" />
               <span>{value.gpsAddressNote} — يمكنك مراجعة أو تعديل الحقول أدناه.</span>
             </div>
           )}
 
           {gpsError && (
-            <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 ring-1 ring-amber-200">
+            <p className="mt-3 rounded-lg bg-[#E9A23B]/15 px-3 py-2 text-xs font-medium text-[#14261F] ring-1 ring-[#E9A23B]/40">
               {gpsError}
             </p>
           )}
@@ -140,7 +142,7 @@ export function LocationPicker({ value, onChange, errors }: LocationPickerProps)
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-700">
+          <label className="mb-1 block text-xs font-semibold text-[#14261F]">
             الولاية <span className="text-rose-500">*</span>
           </label>
           <input
@@ -148,8 +150,8 @@ export function LocationPicker({ value, onChange, errors }: LocationPickerProps)
             list="wilayas-list"
             value={value.wilaya}
             onChange={(e) => onChange({ ...value, wilaya: e.target.value })}
-            placeholder="مثال: الجزائر"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+            placeholder="مثال: ورقلة"
+            className="w-full rounded-xl border border-[#0F5C45]/20 bg-white px-3.5 py-2.5 text-sm text-[#14261F] outline-none transition focus:border-[#0F5C45] focus:ring-2 focus:ring-[#7AC143]/30"
           />
           <datalist id="wilayas-list">
             {WILAYAS_SAMPLE.map((w) => (
@@ -160,29 +162,29 @@ export function LocationPicker({ value, onChange, errors }: LocationPickerProps)
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-700">
+          <label className="mb-1 block text-xs font-semibold text-[#14261F]">
             البلدية <span className="text-rose-500">*</span>
           </label>
           <input
             type="text"
             value={value.commune}
             onChange={(e) => onChange({ ...value, commune: e.target.value })}
-            placeholder="مثال: باب الزوار"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+            placeholder="مثال: ورقلة"
+            className="w-full rounded-xl border border-[#0F5C45]/20 bg-white px-3.5 py-2.5 text-sm text-[#14261F] outline-none transition focus:border-[#0F5C45] focus:ring-2 focus:ring-[#7AC143]/30"
           />
           {errors?.commune && <p className="mt-1 text-xs text-rose-600">{errors.commune}</p>}
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-700">
+          <label className="mb-1 block text-xs font-semibold text-[#14261F]">
             الحي <span className="text-rose-500">*</span>
           </label>
           <input
             type="text"
             value={value.neighborhood}
             onChange={(e) => onChange({ ...value, neighborhood: e.target.value })}
-            placeholder="مثال: حي 5 جويلية"
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+            placeholder="مثال: حي النصر"
+            className="w-full rounded-xl border border-[#0F5C45]/20 bg-white px-3.5 py-2.5 text-sm text-[#14261F] outline-none transition focus:border-[#0F5C45] focus:ring-2 focus:ring-[#7AC143]/30"
           />
           {errors?.neighborhood && (
             <p className="mt-1 text-xs text-rose-600">{errors.neighborhood}</p>

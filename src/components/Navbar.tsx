@@ -5,7 +5,6 @@ import {
   Building2,
   Camera,
   Home,
-  Leaf,
   Menu,
   Pencil,
   Sparkles,
@@ -14,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAppState } from '../context/AppStateContext';
+import { JamilaLogo } from './JamilaLogo';
 import { Modal } from './Modal';
 
 const NAV_ITEMS = [
@@ -45,20 +45,18 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-emerald-100 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#0F5C45]/10 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          {/* Logo & Editable Project Name */}
-          <div className="flex items-center gap-2.5">
+          {/* Official Jamila Cycle Logo */}
+          <div className="flex items-center gap-2">
             <Link to="/" className="group flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-green-500 text-white shadow-md shadow-emerald-600/20 transition group-hover:scale-105">
-                <Leaf className="h-5 w-5" />
-              </div>
+              <JamilaLogo variant="light" size={40} />
               <div>
-                <span className="block text-lg font-extrabold tracking-tight text-slate-900">
+                <span className="block font-[Cairo] text-lg font-extrabold tracking-tight text-[#0F5C45]">
                   {branding.name}
                 </span>
-                <span className="hidden text-[11px] font-medium text-emerald-700 sm:block">
-                  نموذج الاقتصاد الدائري التفاعلي
+                <span className="hidden font-[Cairo] text-[10px] font-bold tracking-[0.14em] text-[#14261F]/65 sm:block">
+                  JAMILA CYCLE • نسترجع اليوم لبيئة أجمل غداً
                 </span>
               </div>
             </Link>
@@ -66,7 +64,7 @@ export function Navbar() {
               type="button"
               onClick={openBrandModal}
               title="تعديل اسم المشروع والشعار التعريفي"
-              className="rounded-lg p-1.5 text-slate-400 transition hover:bg-emerald-50 hover:text-emerald-700"
+              className="rounded-lg p-1.5 text-[#14261F]/40 transition hover:bg-[#F6F3EA] hover:text-[#0F5C45]"
             >
               <Pencil className="h-3.5 w-3.5" />
             </button>
@@ -80,10 +78,10 @@ export function Navbar() {
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+                  `flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-bold transition ${
                     isActive
-                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
-                      : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'
+                      ? 'bg-[#0F5C45] text-white shadow-sm'
+                      : 'text-[#14261F]/75 hover:bg-[#F6F3EA] hover:text-[#0F5C45]'
                   }`
                 }
               >
@@ -96,11 +94,11 @@ export function Navbar() {
           {/* Account Status & Mobile Menu Button */}
           <div className="flex items-center gap-2">
             {registeredAccount ? (
-              <div className="hidden items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 sm:flex">
+              <div className="hidden items-center gap-2 rounded-xl border border-[#7AC143]/40 bg-[#F6F3EA] px-3 py-1.5 text-xs font-bold text-[#0F5C45] sm:flex">
                 {registeredAccount.type === 'citizen' ? (
-                  <UserCheck className="h-4 w-4 text-emerald-600" />
+                  <UserCheck className="h-4 w-4 text-[#0F5C45]" />
                 ) : (
-                  <Building2 className="h-4 w-4 text-emerald-600" />
+                  <Building2 className="h-4 w-4 text-[#0F5C45]" />
                 )}
                 <span>
                   {registeredAccount.type === 'citizen'
@@ -110,7 +108,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={clearRegisteredAccount}
-                  className="mr-1 rounded-md px-1.5 py-0.5 text-[11px] text-emerald-700 hover:bg-emerald-200/70"
+                  className="mr-1 rounded-md px-1.5 py-0.5 text-[11px] text-[#0F5C45] hover:bg-[#7AC143]/20"
                   title="تسجيل حساب جديد"
                 >
                   تغيير
@@ -119,16 +117,16 @@ export function Navbar() {
             ) : (
               <Link
                 to="/register"
-                className="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 sm:inline-flex"
+                className="hidden rounded-xl bg-[#E9A23B] px-4 py-2 text-xs font-extrabold text-[#14261F] shadow-xs transition hover:brightness-95 sm:inline-flex"
               >
-                ابدأ التسجيل
+                إنشاء حساب
               </Link>
             )}
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="rounded-xl p-2 text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700 lg:hidden"
+              className="rounded-xl p-2 text-[#14261F] transition hover:bg-[#F6F3EA] lg:hidden"
               aria-label="قائمة التنقل"
             >
               {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -138,7 +136,7 @@ export function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-emerald-100 bg-white px-4 py-3 lg:hidden">
+          <div className="border-t border-[#0F5C45]/10 bg-white px-4 py-3 lg:hidden">
             <nav className="flex flex-col gap-1.5">
               {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
                 <NavLink
@@ -147,10 +145,10 @@ export function Navbar() {
                   end={to === '/'}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+                    `flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
                       isActive
-                        ? 'bg-emerald-600 text-white'
-                        : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
+                        ? 'bg-[#0F5C45] text-white'
+                        : 'text-[#14261F]/80 hover:bg-[#F6F3EA] hover:text-[#0F5C45]'
                     }`
                   }
                 >
@@ -160,7 +158,7 @@ export function Navbar() {
               ))}
             </nav>
             {registeredAccount && (
-              <div className="mt-3 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800">
+              <div className="mt-3 flex items-center justify-between rounded-xl border border-[#7AC143]/40 bg-[#F6F3EA] px-3.5 py-2 text-xs font-bold text-[#0F5C45]">
                 <span>
                   مسجل كـ:{' '}
                   {registeredAccount.type === 'citizen'
@@ -173,7 +171,7 @@ export function Navbar() {
                     clearRegisteredAccount();
                     setMobileOpen(false);
                   }}
-                  className="text-emerald-700 underline"
+                  className="text-[#0F5C45] underline"
                 >
                   تغيير
                 </button>
@@ -191,37 +189,37 @@ export function Navbar() {
       >
         <form onSubmit={handleSaveBrand} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-slate-700">اسم المشروع</label>
+            <label className="mb-1.5 block text-sm font-semibold text-[#14261F]">اسم المشروع</label>
             <input
               type="text"
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
-              placeholder="مثال: تدوير+"
+              className="w-full rounded-xl border border-[#0F5C45]/20 px-4 py-2.5 text-sm outline-none focus:border-[#0F5C45] focus:ring-2 focus:ring-[#7AC143]/30"
+              placeholder="جميلة سيكل"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+            <label className="mb-1.5 block text-sm font-semibold text-[#14261F]">
               العبارة التعريفية
             </label>
             <textarea
               rows={2}
               value={taglineInput}
               onChange={(e) => setTaglineInput(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+              className="w-full rounded-xl border border-[#0F5C45]/20 px-4 py-2.5 text-sm outline-none focus:border-[#0F5C45] focus:ring-2 focus:ring-[#7AC143]/30"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={() => setBrandModalOpen(false)}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#14261F]/70 hover:bg-[#F6F3EA]"
             >
               إلغاء
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-700"
+              className="rounded-xl bg-[#0F5C45] px-5 py-2 text-sm font-bold text-white hover:bg-[#0c4b38]"
             >
               حفظ التعديلات
             </button>

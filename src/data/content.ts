@@ -25,6 +25,7 @@ export const MATERIAL_OPTIONS: {
   pointsPerUnit: number;
   estimatedDzdPerKg: number;
   colorClass: string;
+  hexColor: string;
 }[] = [
   {
     id: 'plastic',
@@ -32,7 +33,8 @@ export const MATERIAL_OPTIONS: {
     description: 'قارورات، عبوات، أغطية، وأغلفة نظيفة',
     pointsPerUnit: 25,
     estimatedDzdPerKg: 45,
-    colorClass: 'bg-sky-50 text-sky-700 border-sky-200',
+    colorClass: 'bg-[#E38D2C]/15 text-[#9A5B13] border-[#E38D2C]/40',
+    hexColor: '#E38D2C',
   },
   {
     id: 'paper',
@@ -40,7 +42,8 @@ export const MATERIAL_OPTIONS: {
     description: 'صناديق كرتونية، جرائد، وورق مكتبي',
     pointsPerUnit: 20,
     estimatedDzdPerKg: 30,
-    colorClass: 'bg-amber-50 text-amber-700 border-amber-200',
+    colorClass: 'bg-[#2D6CB4]/15 text-[#1E4B7E] border-[#2D6CB4]/40',
+    hexColor: '#2D6CB4',
   },
   {
     id: 'glass',
@@ -48,15 +51,17 @@ export const MATERIAL_OPTIONS: {
     description: 'قوارير وبرطمانات زجاجية سليمة أو مفروزة',
     pointsPerUnit: 30,
     estimatedDzdPerKg: 25,
-    colorClass: 'bg-teal-50 text-teal-700 border-teal-200',
+    colorClass: 'bg-[#7AC143]/15 text-[#0F5C45] border-[#7AC143]/40',
+    hexColor: '#7AC143',
   },
   {
     id: 'metals',
     label: 'معادن',
-    description: 'علب الألمنيوم، الحديد الخفيف، والنحاس',
+    description: 'حديد وصلب، علب الألمنيوم، والنحاس',
     pointsPerUnit: 45,
     estimatedDzdPerKg: 140,
-    colorClass: 'bg-slate-100 text-slate-700 border-slate-300',
+    colorClass: 'bg-[#5A656B]/15 text-[#14261F] border-[#5A656B]/40',
+    hexColor: '#5A656B',
   },
   {
     id: 'electronics',
@@ -64,15 +69,17 @@ export const MATERIAL_OPTIONS: {
     description: 'هواتف قديمة، كابلات، لوحات إلكترونية، وبطاريات',
     pointsPerUnit: 60,
     estimatedDzdPerKg: 250,
-    colorClass: 'bg-violet-50 text-violet-700 border-violet-200',
+    colorClass: 'bg-[#A63A3A]/15 text-[#7A2424] border-[#A63A3A]/40',
+    hexColor: '#A63A3A',
   },
   {
     id: 'other',
     label: 'أخرى',
-    description: 'مواد قابلة للتدوير أو إعادة الاستعمال لم تُذكر أعلاه',
+    description: 'خشب وأثاث أو مواد قابلة للتدوير لم تُذكر أعلاه',
     pointsPerUnit: 15,
     estimatedDzdPerKg: 20,
-    colorClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    colorClass: 'bg-[#8B5E34]/15 text-[#5E3E20] border-[#8B5E34]/40',
+    hexColor: '#8B5E34',
   },
 ];
 
@@ -256,6 +263,7 @@ export const MOTIVATIONAL_POSTS: MotivationalPost[] = [
 ];
 
 export const WILAYAS_SAMPLE = [
+  'ورقلة',
   'الجزائر',
   'وهران',
   'قسنطينة',
@@ -266,6 +274,5 @@ export const WILAYAS_SAMPLE = [
   'بجاية',
   'باتنة',
   'تلمسان',
-  'ورقلة',
   'غرداية',
 ];

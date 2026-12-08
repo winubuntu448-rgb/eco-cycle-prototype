@@ -82,40 +82,42 @@ export function RegisterCitizenPage() {
   if (isCompleted) {
     const selectedTransport = TRANSPORT_OPTIONS.find((t) => t.id === transport)?.label;
     return (
-      <div className="animate-scale-in mx-auto max-w-xl rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-sm">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+      <div className="animate-scale-in mx-auto max-w-xl rounded-3xl border border-[#7AC143]/50 bg-white p-8 text-center shadow-sm">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#7AC143]/20 text-[#0F5C45]">
           <CheckCircle2 className="h-9 w-9" />
         </div>
-        <h2 className="mt-4 text-2xl font-extrabold text-slate-900">تم تسجيل حساب المواطن بنجاح</h2>
-        <p className="mt-2 text-sm text-slate-600">
-          مرحباً بك {step1.firstName} {step1.lastName}، تم حفظ بياناتك محلياً وأصبح حسابك جاهزاً
-          لتجربة إرجاع المواد.
+        <h2 className="mt-4 font-[Cairo] text-2xl font-extrabold text-[#14261F]">
+          تم تسجيل بيانات المواطن بنجاح
+        </h2>
+        <p className="mt-2 text-sm text-[#14261F]/70">
+          مرحباً بك {step1.firstName} {step1.lastName} في جميلة سيكل — تم حفظ بياناتك وأصبح حسابك
+          جاهزاً لطلبات الاسترجاع.
         </p>
 
-        <div className="mt-6 space-y-2 rounded-2xl bg-emerald-50/70 p-4 text-right text-xs text-slate-700">
+        <div className="mt-6 space-y-2 rounded-2xl bg-[#F6F3EA] p-4 text-right text-xs text-[#14261F]">
           <p>
-            <strong className="text-emerald-900">الموقع:</strong> {location.wilaya} —{' '}
+            <strong className="text-[#0F5C45]">الموقع:</strong> {location.wilaya} —{' '}
             {location.commune} ({location.neighborhood})
           </p>
           <p>
-            <strong className="text-emerald-900">وسيلة النقل:</strong> {selectedTransport}
+            <strong className="text-[#0F5C45]">وسيلة النقل:</strong> {selectedTransport}
           </p>
           <p>
-            <strong className="text-emerald-900">رقم الهاتف:</strong> {step1.phone}
+            <strong className="text-[#0F5C45]">رقم الهاتف:</strong> {step1.phone}
           </p>
         </div>
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to="/return"
-            className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-md shadow-emerald-600/20 hover:bg-emerald-700"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#E9A23B] px-6 py-3 text-sm font-extrabold text-[#14261F] shadow-sm hover:brightness-95"
           >
             <Camera className="h-4 w-4" />
             <span>الانتقال إلى إرجاع المواد</span>
           </Link>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-2xl border border-[#0F5C45]/20 px-5 py-3 text-sm font-bold text-[#0F5C45] hover:bg-[#F6F3EA]"
           >
             العودة للرئيسية
           </Link>
@@ -128,15 +130,15 @@ export function RegisterCitizenPage() {
     <div className="animate-fade-up mx-auto max-w-3xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-800">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F5C45]/10 px-3.5 py-1 text-xs font-bold text-[#0F5C45]">
             <UserCheck className="h-3.5 w-3.5" />
             الخطوة 2 من 2 — بيانات المواطن
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            التسجيل كمواطن
+          <h1 className="mt-2 font-[Cairo] text-2xl font-extrabold text-[#14261F] sm:text-3xl">
+            بيانات المواطن
           </h1>
           {pendingStep1 && (
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#14261F]/65">
               المتقدم: {pendingStep1.firstName} {pendingStep1.lastName} ({pendingStep1.phone})
             </p>
           )}
@@ -145,7 +147,7 @@ export function RegisterCitizenPage() {
         <button
           type="button"
           onClick={() => navigate('/register')}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#0F5C45]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#0F5C45] hover:bg-[#F6F3EA]"
         >
           <ArrowRight className="h-4 w-4" />
           <span>رجوع للخطوة السابقة</span>
@@ -155,7 +157,7 @@ export function RegisterCitizenPage() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-6 rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8"
+        className="space-y-6 rounded-3xl border border-[#0F5C45]/10 bg-white p-6 shadow-sm sm:p-8"
       >
         <LocationPicker
           value={location}
@@ -169,12 +171,10 @@ export function RegisterCitizenPage() {
 
         <div className="space-y-3">
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[#14261F]">
               وسيلة النقل المعتمدة <span className="text-rose-500">*</span>
             </h3>
-            <p className="text-xs text-slate-500">
-              اختر الوسيلة التي تستخدمها لنقل أو تسليم المواد القابلة للتدوير
-            </p>
+            <p className="text-xs text-[#14261F]/65">اختر نوع المركبة المناسبة</p>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -188,20 +188,20 @@ export function RegisterCitizenPage() {
                   onClick={() => setTransport(opt.id)}
                   className={`flex flex-col items-start gap-2 rounded-2xl border-2 p-4 text-right transition ${
                     active
-                      ? 'border-emerald-600 bg-emerald-50/70 shadow-xs'
-                      : 'border-slate-200 bg-white hover:border-emerald-300'
+                      ? 'border-[#0F5C45] bg-[#0F5C45]/5 shadow-xs'
+                      : 'border-[#0F5C45]/15 bg-white hover:border-[#7AC143]'
                   }`}
                 >
                   <span
                     className={`flex h-10 w-10 items-center justify-center rounded-xl ${
-                      active ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700'
+                      active ? 'bg-[#0F5C45] text-white' : 'bg-[#F6F3EA] text-[#0F5C45]'
                     }`}
                   >
                     <Icon className="h-5 w-5" />
                   </span>
                   <div>
-                    <span className="block text-sm font-bold text-slate-900">{opt.label}</span>
-                    <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                    <span className="block text-sm font-bold text-[#14261F]">{opt.label}</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-[#14261F]/65">
                       {opt.description}
                     </span>
                   </div>
@@ -214,7 +214,7 @@ export function RegisterCitizenPage() {
 
         <button
           type="submit"
-          className="w-full rounded-2xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700"
+          className="w-full rounded-2xl bg-[#E9A23B] px-6 py-3.5 text-sm font-extrabold text-[#14261F] shadow-sm transition hover:brightness-95"
         >
           تسجيل
         </button>

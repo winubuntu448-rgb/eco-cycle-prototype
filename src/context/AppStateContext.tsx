@@ -26,8 +26,8 @@ const STORAGE_KEYS = {
 };
 
 const DEFAULT_BRANDING: ProjectBranding = {
-  name: 'تدوير+',
-  tagline: 'منصة ذكية لفرز وإرجاع المواد القابلة للتدوير في إطار الاقتصاد الدائري',
+  name: 'جميلة سيكل',
+  tagline: 'نسترجع اليوم... لبيئة أجمل غداً — منصة رقمية لجمع وتثمين المواد القابلة لإعادة التدوير',
 };
 
 const AppStateContext = createContext<AppStateContextValue | undefined>(undefined);

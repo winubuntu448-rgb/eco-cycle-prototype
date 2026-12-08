@@ -232,23 +232,26 @@ export function ReturnMaterialsPage() {
   return (
     <div className="animate-fade-up mx-auto max-w-4xl space-y-8">
       {/* Header & Account Link */}
-      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-emerald-100 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#0F5C45]/10 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-800">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F5C45]/10 px-3.5 py-1 text-xs font-bold text-[#0F5C45]">
             <Camera className="h-3.5 w-3.5" />
             {stage === 'capture' ? 'المرحلة 1: التصوير' : 'المرحلة 2: تصنيف المواد'}
           </span>
-          <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">إرجاع المواد</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            صوّر المادة القابلة للتدوير أو اختر صورتها، ثم صنّفها في 3 خطوات سريعة.
+          <h1 className="mt-2 font-[Cairo] text-2xl font-extrabold text-[#14261F] sm:text-3xl">
+            إرجاع المواد
+          </h1>
+          <p className="mt-1 text-sm text-[#14261F]/70">
+            صوّر المواد التي تريد إرجاعها — اضغط لفتح الكاميرا والتقاط الصورة أو اختر صورة من
+            جهازك.
           </p>
         </div>
 
         {registeredAccount ? (
-          <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-900">
-            <UserCheck className="h-4 w-4 text-emerald-600" />
+          <div className="flex items-center gap-2.5 rounded-2xl border border-[#7AC143]/50 bg-[#F6F3EA] px-4 py-2.5 text-xs font-bold text-[#0F5C45]">
+            <UserCheck className="h-4 w-4 text-[#0F5C45]" />
             <div>
-              <span className="block text-[11px] text-emerald-700">مرتبط بالحساب المسجل:</span>
+              <span className="block text-[11px] text-[#0F5C45]/75">مرتبط بالحساب المسجل:</span>
               <span>
                 {registeredAccount.type === 'citizen'
                   ? `${registeredAccount.firstName} ${registeredAccount.lastName} (مواطن)`
@@ -259,7 +262,7 @@ export function ReturnMaterialsPage() {
         ) : (
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#E9A23B] px-4 py-2.5 text-xs font-extrabold text-[#14261F] hover:brightness-95"
           >
             <span>سجّل حسابك لربط النقاط</span>
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -691,14 +694,14 @@ export function ReturnMaterialsPage() {
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
             <CheckCircle2 className="h-9 w-9" />
           </div>
-          <h2 className="mt-4 text-2xl font-extrabold text-slate-900">
-            تم حفظ وتوثيق عملية الإرجاع بنجاح!
+          <h2 className="mt-4 font-[Cairo] text-2xl font-extrabold text-[#14261F]">
+            تم تسجيل طلبك، شكراً لمساهمتك!
           </h2>
-          <p className="mt-1.5 text-sm text-slate-600">
-            رقم العملية: <strong className="text-emerald-700">{lastSavedRecord.id}</strong> — تم
-            إضافة{' '}
-            <strong className="text-emerald-700">+{lastSavedRecord.estimatedPoints} نقطة</strong>{' '}
-            إلى رصيدك التجريبي.
+          <p className="mt-1.5 text-sm text-[#14261F]/70">
+            موادك صارت نقاطاً — رقم العملية:{' '}
+            <strong className="text-[#0F5C45]">{lastSavedRecord.id}</strong> — تم إضافة{' '}
+            <strong className="text-[#0F5C45]">+{lastSavedRecord.estimatedPoints} نقطة</strong> إلى
+            رصيدك.
           </p>
 
           <div className="mx-auto mt-6 flex max-w-lg flex-col items-center gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4 text-right sm:flex-row">
